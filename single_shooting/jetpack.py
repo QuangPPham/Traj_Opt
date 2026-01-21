@@ -57,8 +57,7 @@ def constraints(w):
     ydot_final = z_out[3, -1]
 
     # Fill out constraint vector: c = [x_final, y_final, ydot_final]
-    c = np.empty(len(w)+2)
-    c[:-3] = w[:-1]
-    c[-3:] = np.array([x_final-x_target, y_final-y_target, ydot_final])
+    g_ineq = -w[:-1]
+    g_eq = np.array([x_final-x_target, y_final-y_target, ydot_final])
 
-    return c
+    return g_ineq, g_eq

@@ -39,7 +39,7 @@ def constraints(w):
     gineq = -F
 
     # Equality constraints
-    geq_ic = x[:,0] - np.array([0, 1, 0, 1]) # initial conditions
+    geq_ic = x[:, 0] - np.array([0, 1, 0, 1]) # initial conditions
     geq_fc = x[:,-1] - np.array([x_target, 1, y_target, 0]) # final conditions
     
     # Defect constraints
